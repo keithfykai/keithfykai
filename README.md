@@ -69,12 +69,6 @@ An AI-powered educational platform designed to help students study more effectiv
 **Tech:** Generative AI, LangChain, OpenAI, Hugging Face, full-stack development  
 **Live Demo:** [eduble-zeta.vercel.app](https://eduble-zeta.vercel.app)
 
-### TravelLog — Mobile Travel Journal App
-A mobile application for documenting trips through geo-tagged entries, budget tracking, and sentiment-based journaling.
-
-**Tech:** React Native, Firebase, Firestore, Node.js  
-**Live Demo:** [travel-log--xqwlt2zf11.expo.app](https://travel-log--xqwlt2zf11.expo.app)
-
 ### GoWhere — Location Discovery Web App
 A web platform that helps users discover places based on ranked recommendations tailored to their preferences.
 

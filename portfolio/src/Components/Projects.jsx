@@ -1,4 +1,4 @@
-import { FaRobot, FaPlane, FaCompass, FaGithub } from 'react-icons/fa';
+import { FaRobot, FaCompass, FaGithub } from 'react-icons/fa';
 import { HiArrowUpRight } from 'react-icons/hi2';
 import { Link } from 'react-router-dom';
 import cyclicalLogo from '../assets/cyclical-logo.svg';
@@ -30,18 +30,6 @@ const projects = [
       'Deployed Next.js frontend on Vercel and Flask backend on Google Cloud using Docker and CI/CD pipelines.',
     ],
     tools: ['Next.js', 'Flask', 'TypeScript', 'Python', 'Firebase', 'OpenAI', 'Docker', 'GCP', 'GitHub Actions'],
-  },
-  {
-    title: 'TravelLog Mobile Application',
-    icon: FaPlane,
-    url: 'https://travel-log--xqwlt2zf11.expo.app',
-    github: 'https://github.com/keithfykai/TravelLog',
-    role: 'Team Lead / Full Stack Developer (Jan 2025 - Jun 2025)',
-    points: [
-      'Spearheaded development of a travel journal app with built-in expense tracking and daily sentiment logging.',
-      'Designed schema for real-time storage and retrieval of geo-tagged entries and budget summaries.',
-    ],
-    tools: ['React Native', 'JavaScript', 'Node.js', 'Firebase Auth', 'HTML/CSS', 'Figma', 'Redux', 'Redux Toolkit'],
   },
   {
     title: 'GoWhere Web Application',
@@ -108,7 +96,7 @@ export function FeaturedProjects() {
         </Link>
       </div>
       <CyclicalCard />
-      <div className="mt-4 grid gap-4 md:grid-cols-3">
+      <div className="mt-4 grid gap-4 md:grid-cols-2">
         {projects.map(({ title, icon }) => {
           const Icon = icon;
           return (
@@ -132,7 +120,7 @@ export function Projects() {
 
       <CyclicalCard />
 
-      <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-5 grid gap-5 md:grid-cols-2">
         {projects.map(({ title, icon, url, github, ...body }) => {
           const Icon = icon;
           return (

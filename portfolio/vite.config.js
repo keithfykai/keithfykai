@@ -20,7 +20,7 @@ function githubPages() {
       }
       const projects = home
         .replaceAll(HOME_TITLE, 'Projects | Keith Lim')
-        .replaceAll(HOME_DESCRIPTION, 'Projects by Keith Lim: Cyclical, an endurance training app with an AI coach, plus Educational Tutor Bot, TravelLog and GoWhere.')
+        .replaceAll(HOME_DESCRIPTION, 'Projects by Keith Lim: Cyclical, an endurance training app with an AI coach, plus Educational Tutor Bot and GoWhere.')
         .replaceAll(`"${HOME_URL}"`, `"${HOME_URL}projects/"`)
       await mkdir('dist/projects', { recursive: true })
       await writeFile('dist/projects/index.html', projects)
