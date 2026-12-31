@@ -64,6 +64,7 @@ const skills = [
     ['Programming & Software', 'TypeScript, Python, Swift, HTML, CSS, React.js, React Native, Node.js, APIs, Git'],
     ['Cloud & Deployment', 'AWS (EC2, CloudWatch, S3), GCP, Vercel, Docker, GitHub Actions, Firebase (Auth, Firestore)'],
     ['AI & Data', 'Hugging Face Inference API, Vector Databases, Data Analysis (Python/Pandas), SQL'],
+    ['AI Tools', 'ChatGPT, Claude Code, Codex, GitHub Copilot, OpenAI, Hugging Face'],
     ['Design & Collaboration', 'Figma, Microsoft Office, Google Suite, Atlassian Suite'],
     ['Languages', 'English, Chinese, Japanese'],
     ['Certifications', 'JLPT (Japanese Language Proficiency Test) N3'],
