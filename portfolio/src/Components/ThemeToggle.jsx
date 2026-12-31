@@ -14,7 +14,7 @@ export function ThemeToggle({ mode, onModeChange }) {
       onClick={() => onModeChange(nextMode)}
       aria-label={`Theme: ${labels[mode]}. Switch to ${labels[nextMode]}.`}
       title={`Theme: ${labels[mode]}. Switch to ${labels[nextMode]}.`}
-      className="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-foreground hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500"
+      className="inline-flex size-10 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-(--glass-field-hover)"
     >
       <Icon className="size-5" aria-hidden="true" />
     </button>

@@ -1,28 +1,159 @@
 @import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
 
-/* System mode follows prefers-color-scheme without a JavaScript listener. */
+/* Liquid glass, using the same recipe as Cyclical (cyclical-ten.vercel.app):
+     1. a fixed wash of soft light behind every page, so the glass has something to show;
+     2. content (cards, pills): see-through fills with a lit edge. No blur, because the wash is
+        already smooth and blurring it would only cost scrolling speed;
+     3. what floats over content (the navigation, chips on images): real blur.
+   System mode follows prefers-color-scheme through light-dark(), without a JavaScript listener. */
 :root {
   color-scheme: light dark;
-  background-color: light-dark(#ffffff, #000000);
-  color: light-dark(#111827, #ffffff);
+  background-color: var(--color-page);
+  color: var(--color-foreground);
+
+  --glass-card: light-dark(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.095));
+  --glass-field: light-dark(rgb(28 28 30 / 0.06), rgb(255 255 255 / 0.11));
+  --glass-field-hover: light-dark(rgb(28 28 30 / 0.11), rgb(255 255 255 / 0.18));
+  --glass-bead: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.2));
+  --glass-float: light-dark(rgb(255 252 250 / 0.68), rgb(34 34 36 / 0.62));
+  --glass-filter: saturate(170%) blur(24px);
+
+  --glass-rim:
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.2)),
+    inset 0 0 0 0.5px light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.14)),
+    0 0 0 0.5px light-dark(rgb(28 28 30 / 0.08), transparent);
+  --glass-lit:
+    inset 0 1px 0 rgb(255 255 255 / 0.42),
+    inset 0 0 0 0.5px rgb(255 255 255 / 0.2);
+  --glass-drop: 0 6px 24px light-dark(rgb(120 50 20 / 0.06), transparent);
+  --shadow-float:
+    0 8px 28px light-dark(rgb(0 0 0 / 0.1), rgb(0 0 0 / 0.5)),
+    0 1px 3px light-dark(rgb(0 0 0 / 0.06), transparent);
+
+  --wash:
+    radial-gradient(60vmax 46vmax at 10% -8%, light-dark(rgb(255 143 107 / 0.42), rgb(214 44 104 / 0.34)), transparent 70%),
+    radial-gradient(52vmax 44vmax at 104% 18%, light-dark(rgb(255 184 28 / 0.28), rgb(255 255 255 / 0.13)), transparent 70%),
+    radial-gradient(64vmax 50vmax at 80% 112%, light-dark(rgb(255 143 163 / 0.4), rgb(190 30 84 / 0.3)), transparent 70%),
+    radial-gradient(44vmax 40vmax at 4% 100%, light-dark(rgb(255 196 155 / 0.4), rgb(255 255 255 / 0.08)), transparent 70%);
+
+  --ease-glass: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 
 @theme inline {
-  --color-page: light-dark(#ffffff, #000000);
-  --color-foreground: light-dark(#111827, #ffffff);
-  --color-muted: light-dark(#374151, #d1d5db);
-  --color-subtle: light-dark(#4b5563, #9ca3af);
-  --color-surface: light-dark(#f3f4f6, #111827);
-  --color-divider: light-dark(#d1d5db, #374151);
-  --color-outline: light-dark(#9ca3af, #4b5563);
-  --color-accent: light-dark(#4338ca, #818cf8);
-  --color-accent-soft: light-dark(#4338ca, #a5b4fc);
-  --color-link: light-dark(#1d4ed8, #60a5fa);
+  --font-sans: "Bricolage Grotesque Variable", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --color-page: light-dark(#faf7f5, #000000);
+  --color-foreground: light-dark(#1c1c1e, #f7f7f7);
+  --color-muted: light-dark(#4b4b50, #cfcfcf);
+  --color-subtle: light-dark(#5e5e63, #bababa);
+  --color-surface: light-dark(#ffffff, #1d1d1d);
+  --color-divider: light-dark(rgb(28 28 30 / 0.13), rgb(255 255 255 / 0.15));
+  --color-brand: light-dark(#ff5a1f, #ff6a33);
+  --color-accent: light-dark(#b93600, #ff9c6b);
+  --color-action: #d13d00;
+  --color-action-hover: #b53400;
 }
 
-html {
-  scroll-behavior: smooth;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    letter-spacing: -0.012em;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: var(--wash);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .glass-card {
+    border-radius: 28px;
+    background: var(--glass-card);
+    box-shadow: var(--glass-rim), var(--glass-drop);
+  }
+
+  .glass-float {
+    background: var(--glass-float);
+    -webkit-backdrop-filter: var(--glass-filter);
+    backdrop-filter: var(--glass-filter);
+    box-shadow: var(--glass-rim), var(--shadow-float);
+  }
+
+  .glass-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 13px;
+    border-radius: 999px;
+    background: var(--glass-field);
+    box-shadow: var(--glass-rim);
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  /* The current page in the navigation: a raised bead of glass. */
+  .glass-bead {
+    background: var(--glass-bead);
+    box-shadow: var(--glass-rim), 0 1px 4px rgb(0 0 0 / 0.14);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 48px;
+    padding: 0 24px;
+    border-radius: 999px;
+    font-weight: 600;
+    transition: background-color 200ms, transform 120ms;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: var(--color-action); color: #fff; box-shadow: var(--glass-lit); }
+  .btn-primary:hover { background: var(--color-action-hover); }
+  .btn-glass { background: var(--glass-card); box-shadow: var(--glass-rim), var(--glass-drop); }
+  .btn-glass:hover { background: var(--glass-field-hover); }
+
+  .lift { transition: transform 320ms var(--ease-glass); }
+  .lift:hover { transform: translateY(-3px); }
+
+  .title-page { font-size: clamp(2.5rem, 6vw, 3.75rem); font-weight: 800; line-height: 1.05; letter-spacing: -0.04em; }
+  .title-section { font-size: clamp(1.75rem, 3.6vw, 2.5rem); font-weight: 800; line-height: 1.1; letter-spacing: -0.03em; }
+  .title-card { font-size: 1.3rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; }
+}
+
+/* Solid materials for people who ask for less transparency, or whose browser can't blur. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass-card: var(--color-surface);
+    --glass-float: var(--color-surface);
+    --glass-filter: none;
+    --wash: none;
+  }
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  :root { --glass-float: var(--color-surface); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, ::before, ::after { animation: none !important; transition: none !important; }
 }

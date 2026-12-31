@@ -1,10 +1,14 @@
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Eddy from "../assets/Eddy.png";
-import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 import { ThemeToggle } from "./ThemeToggle";
 
+const links = [
+  { to: "/keithfykai/", label: "Home" },
+  { to: "/keithfykai/projects", label: "Projects" },
+];
+
 export function Navbar() {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [themeMode, setThemeMode] = useState(
     () => document.documentElement.dataset.theme || "system"
   );
@@ -22,68 +26,32 @@ export function Navbar() {
     }
   }, [themeMode]);
 
-  // Function to toggle the mobile menu
-  const toggleMenu = () => {
-    setIsMobileMenuOpen(!isMobileMenuOpen);
-  };
-
-  // Function to close the mobile menu
-  const closeMenu = () => {
-    setIsMobileMenuOpen(false);
-  };
-
   return (
-    <header>
-      <nav className="mx-auto flex max-w-7xl items-center justify-between py-8 px-12" aria-label="Global">
-        {/* Logo */}
-        <div className="flex-1">
-          <img className="h-12 w-auto" src={Eddy} alt="eddy the mascot (i made him during a hackathon) :D" />
-        </div>
+    <header className="sticky top-0 z-20 px-4 pt-3 pointer-events-none">
+      <nav
+        className="glass-float pointer-events-auto mx-auto flex max-w-5xl items-center justify-between rounded-full py-2 pl-4 pr-2"
+        aria-label="Global"
+      >
+        <img className="h-10 w-auto" src={Eddy} alt="eddy the mascot (i made him during a hackathon) :D" />
 
-        {/* Desktop Navigation Links */}
-        <div className="hidden md:flex items-center gap-x-6 flex-1 justify-end">
-          <ThemeToggle mode={themeMode} onModeChange={setThemeMode} />
-          <Link to="/keithfykai/" className="text-sm font-semibold text-decoration-none">
-            Home
-          </Link>
-          <Link to="/keithfykai/projects" className="text-sm font-semibold text-decoration-none">
-            Projects
-          </Link>
-        </div>
-
-        {/* Mobile Hamburger Menu */}
-        <div className="md:hidden flex items-center">
-          <button onClick={toggleMenu} className="text-foreground focus:outline-none">
-            <svg
-              className="w-6 h-6"
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
+        <div className="flex items-center gap-1">
+          {links.map(({ to, label }) => (
+            <NavLink
+              key={to}
+              to={to}
+              end
+              className={({ isActive }) =>
+                `inline-flex h-10 items-center rounded-full px-4 text-sm font-semibold transition-colors ${
+                  isActive ? "glass-bead text-foreground" : "text-subtle hover:text-foreground"
+                }`
+              }
             >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="2"
-                d="M4 6h16M4 12h16M4 18h16"
-              />
-            </svg>
-          </button>
+              {label}
+            </NavLink>
+          ))}
+          <ThemeToggle mode={themeMode} onModeChange={setThemeMode} />
         </div>
       </nav>
-
-      {/* Mobile Menu (Shown when hamburger is clicked) */}
-      {isMobileMenuOpen && (
-        <div className="md:hidden flex items-center justify-center py-4 gap-x-6">
-          <ThemeToggle mode={themeMode} onModeChange={setThemeMode} />
-          <Link to="/keithfykai/" className="text-sm font-semibold text-decoration-none" onClick={closeMenu}>
-            Home
-          </Link>
-          <Link to="/keithfykai/projects" className="text-sm font-semibold text-decoration-none" onClick={closeMenu}>
-            Projects
-          </Link>
-        </div>
-      )}
     </header>
   );
 }

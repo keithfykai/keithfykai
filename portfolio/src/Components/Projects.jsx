@@ -1,76 +1,123 @@
-import { FaRobot, FaPlane, FaCompass } from 'react-icons/fa';
+import { FaRobot, FaPlane, FaCompass, FaGithub } from 'react-icons/fa';
+import { HiArrowUpRight } from 'react-icons/hi2';
+import cyclicalLogo from '../assets/cyclical-logo.svg';
+import cyclicalTall from '../assets/cyclical-tall.webp';
+import cyclicalWide from '../assets/cyclical-wide.webp';
+
+const cyclical = {
+  title: 'Cyclical',
+  url: 'https://cyclical-ten.vercel.app',
+  role: 'Full Stack Developer (Dec 2026 - Present)',
+  points: [
+    'Built an endurance training web app that brings workouts, sleep and recovery from Garmin and Intervals.icu into one dashboard.',
+    'Developed an AI coach that plans a full race season and adapts to completed workouts, using LLM tool calling behind a rate-limited Cloudflare Worker.',
+    'Designed a route builder that generates and ranks rides and runs by distance and climb, with live weather, cycling paths and transport data in Singapore.',
+  ],
+  tools: ['React', 'TypeScript', 'Vite', 'Cloudflare Workers', 'Firebase', 'OpenAI', 'Mapbox', 'Garmin API', 'Vercel'],
+};
+
+const projects = [
+  {
+    title: 'Educational Tutor Bot',
+    icon: FaRobot,
+    url: 'https://eduble-zeta.vercel.app/',
+    github: 'https://github.com/keithfykai/Final-Year-Project---Educational-Tutor-Bot',
+    role: 'Full Stack Developer (Jul 2025 - Present)',
+    points: [
+      'Designed and built an AI-powered, syllabus-aligned educational tutor using a RAG pipeline with vector search and LLM integration.',
+      'Implemented full-stack architecture with user authentication and session management.',
+      'Deployed Next.js frontend on Vercel and Flask backend on Google Cloud using Docker and CI/CD pipelines.',
+    ],
+    tools: ['Next.js', 'Flask', 'TypeScript', 'Python', 'Firebase', 'OpenAI', 'Docker', 'GCP', 'GitHub Actions'],
+  },
+  {
+    title: 'TravelLog Mobile Application',
+    icon: FaPlane,
+    url: 'https://travel-log--xqwlt2zf11.expo.app',
+    github: 'https://github.com/keithfykai/TravelLog',
+    role: 'Team Lead / Full Stack Developer (Jan 2025 - Jun 2025)',
+    points: [
+      'Spearheaded development of a travel journal app with built-in expense tracking and daily sentiment logging.',
+      'Designed schema for real-time storage and retrieval of geo-tagged entries and budget summaries.',
+    ],
+    tools: ['React Native', 'JavaScript', 'Node.js', 'Firebase Auth', 'HTML/CSS', 'Figma', 'Redux', 'Redux Toolkit'],
+  },
+  {
+    title: 'GoWhere Web Application',
+    icon: FaCompass,
+    url: 'https://keithfykai.github.io/GoWhere/',
+    github: 'https://github.com/keithfykai/GoWhere',
+    role: 'Team Leader / Full Stack Developer (Aug 2023 - Dec 2023)',
+    points: [
+      'Developed a location discovery platform with ranking algorithms based on user activity and preferences.',
+      'Designed backend services to aggregate user interaction logs and generate personalized recommendations.',
+    ],
+    tools: ['React.js', 'Node.js', 'Firebase Auth and Firestore', 'HTML/CSS', 'Figma'],
+  },
+];
+
+function ProjectBody({ role, points, tools }) {
+  return (
+    <>
+      <p className="mt-1 text-sm text-subtle">{role}</p>
+      <ul className="mt-4 list-disc space-y-2 pl-5 text-muted marker:text-brand">
+        {points.map((point) => <li key={point}>{point}</li>)}
+      </ul>
+      <ul className="mt-5 flex flex-wrap gap-1.5" aria-label="Tools">
+        {tools.map((tool) => <li key={tool} className="glass-pill !px-2.5 !py-1 !text-xs text-subtle">{tool}</li>)}
+      </ul>
+    </>
+  );
+}
 
 export function Projects() {
   return (
-    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 sm:py-10">
-      <h1 className="text-3xl sm:text-4xl font-bold text-foreground mb-6 sm:mb-8">Projects</h1>
+    <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 md:py-20">
+      <h1 className="title-page mb-10 text-center">Projects</h1>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6">
-
-                {/* Educational Tutor Bot */}
-        <div className="bg-surface border border-divider rounded-lg p-4 sm:p-6 hover:border-indigo-500 transition-colors">
-          <div className="flex items-center gap-2 sm:gap-3 mb-3">
-            <FaRobot className="text-accent text-2xl sm:text-3xl flex-shrink-0" />
-            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-foreground leading-tight">
-              <a href="https://eduble-zeta.vercel.app/" className="hover:text-accent transition-colors">Educational Tutor Bot</a>
-            </h2>
+      <article className="glass-card grid overflow-hidden rounded-[36px] p-2.5 lg:grid-cols-2">
+        {/* The wide picture where the card is one broad column, the tall one on phones and side by side */}
+        <picture>
+          <source media="(min-width: 640px) and (max-width: 1023px)" srcSet={cyclicalWide} />
+          <img
+            className="w-full rounded-[27px] object-cover lg:h-full"
+            src={cyclicalTall}
+            alt="Cyclical showing a 30.4 km loop route on a map, with a readiness score of 78"
+          />
+        </picture>
+        <div className="p-5 sm:p-8">
+          <div className="flex items-center gap-3">
+            <img className="size-11" src={cyclicalLogo} alt="" />
+            <h2 className="title-section">{cyclical.title}</h2>
           </div>
-          <p className="italic text-sm text-subtle mb-1">Full Stack Developer (Jul 2025 - Present)</p>
-          <ul className="list-disc list-inside text-muted">
-            <li>Designed and built an AI-powered, syllabus-aligned educational tutor using a RAG pipeline with vector search and LLM integration.</li>
-            <li>Implemented full-stack architecture with user authentication and session management.</li>
-            <li>Deployed Next.js frontend on Vercel and Flask backend on Google Cloud using Docker and CI/CD pipelines.</li>
-          </ul>
-          <p className="mt-2 text-sm text-subtle">
-            <strong>Tools:</strong> Next.js, Flask, TypeScript, Python, Firebase, OpenAI, Docker, GCP, GitHub Actions
-          </p>
-          <p className="mt-1 text-link hover:underline text-sm">
-            GitHub Link: <span className="text-muted break-all"><a href="https://github.com/keithfykai/Final-Year-Project---Educational-Tutor-Bot">View on GitHub</a></span>
-          </p>
+          <ProjectBody {...cyclical} />
+          <a href={cyclical.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-7">
+            Open Cyclical <HiArrowUpRight aria-hidden="true" />
+          </a>
         </div>
+      </article>
 
-        {/* TravelLog */}
-        <div className="bg-surface border border-divider rounded-lg p-4 sm:p-6 hover:border-indigo-500 transition-colors">
-          <div className="flex items-center gap-2 sm:gap-3 mb-3">
-            <FaPlane className="text-accent text-2xl sm:text-3xl flex-shrink-0" />
-            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-foreground leading-tight">
-              <a href="https://travel-log--xqwlt2zf11.expo.app" className="hover:text-accent transition-colors">TravelLog Mobile Application</a>
-            </h2>
-          </div>
-          <p className="italic text-sm text-subtle mb-1">Team Lead / Full Stack Developer (Jan 2025 - Jun 2025)</p>
-          <ul className="list-disc list-inside text-muted mb-1">
-            <li>Spearheaded development of a travel journal app with built-in expense tracking and daily sentiment logging.</li>
-            <li>Designed schema for real-time storage and retrieval of geo-tagged entries and budget summaries.</li>
-          </ul>
-          <p className="mt-2 text-sm text-subtle">
-            <strong>Tools:</strong> React Native, JavaScript, Node.js, Firebase Auth, HTML/CSS, Figma, Redux, Redux Toolkit
-          </p>
-          <p className="mt-1 text-link hover:underline text-sm">
-            GitHub Link: <span className="text-muted break-all">View on Github</span>
-          </p>
-        </div>
-
-        {/* GoWhere */}
-        <div className="bg-surface border border-divider rounded-lg p-4 sm:p-6 hover:border-indigo-500 transition-colors">
-          <div className="flex items-center gap-2 sm:gap-3 mb-3">
-            <FaCompass className="text-accent text-2xl sm:text-3xl flex-shrink-0" />
-            <h2 className="text-lg sm:text-xl md:text-2xl font-semibold text-foreground leading-tight">
-              <a href="https://keithfykai.github.io/GoWhere/" className="hover:text-accent transition-colors">GoWhere Web Application</a>
-            </h2>
-          </div>
-          <p className="italic text-sm text-subtle mb-1">Team Leader / Full Stack Developer (Aug 2023 - Dec 2023)</p>
-          <ul className="list-disc list-inside text-muted mb-1">
-            <li>Developed a location discovery platform with ranking algorithms based on user activity and preferences.</li>
-            <li>Designed backend services to aggregate user interaction logs and generate personalized recommendations.</li>
-          </ul>
-          <p className="mt-2 text-sm text-subtle">
-            <strong>Tools:</strong> React.js, Node.js, Firebase Auth and Firestore, HTML/CSS, Figma
-          </p>
-          <p className="mt-1 text-link hover:underline text-sm">
-            GitHub Link: <span className="text-muted break-all"><a href="https://github.com/keithfykai/GoWhere">View on GitHub</a></span>
-          </p>
-        </div>
-
+      <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {projects.map(({ title, icon, url, github, ...body }) => {
+          const Icon = icon;
+          return (
+          <article key={title} className="glass-card lift flex flex-col p-6">
+            <span className="mb-4 grid size-12 place-items-center rounded-2xl bg-(--glass-field) text-2xl text-accent">
+              <Icon aria-hidden="true" />
+            </span>
+            <h2 className="title-card">{title}</h2>
+            <ProjectBody {...body} />
+            <div className="mt-auto flex flex-wrap gap-5 pt-6 text-sm font-semibold text-accent">
+              <a href={url} target="_blank" rel="noopener noreferrer" aria-label={`${title}: live demo`} className="inline-flex items-center gap-1.5 hover:underline">
+                Live demo <HiArrowUpRight aria-hidden="true" />
+              </a>
+              <a href={github} target="_blank" rel="noopener noreferrer" aria-label={`${title}: view on GitHub`} className="inline-flex items-center gap-1.5 hover:underline">
+                <FaGithub aria-hidden="true" /> GitHub
+              </a>
+            </div>
+          </article>
+          );
+        })}
       </div>
     </div>
   );
