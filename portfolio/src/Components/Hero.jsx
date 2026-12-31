@@ -1,4 +1,4 @@
-import mainphoto from '../assets/mainphoto.jpeg'
+import mainphoto from '../assets/mainphoto.webp'
 
 export function Hero() {
     return (
@@ -12,7 +12,7 @@ export function Hero() {
                     Check out what I've been working on below.
                 </p>
                 <div className="mt-8 flex flex-wrap items-center justify-center gap-3 md:justify-start">
-                    <a href="#about-me" className="btn btn-primary">About Me</a>
+                    <a href="#projects" className="btn btn-primary">See My Projects</a>
                     <a href="#contact-me" className="btn btn-glass">
                         Contact Me<span aria-hidden="true">→</span>
                     </a>

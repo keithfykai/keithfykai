@@ -1,5 +1,6 @@
 import { FaRobot, FaPlane, FaCompass, FaGithub } from 'react-icons/fa';
 import { HiArrowUpRight } from 'react-icons/hi2';
+import { Link } from 'react-router-dom';
 import cyclicalLogo from '../assets/cyclical-logo.svg';
 import cyclicalTall from '../assets/cyclical-tall.webp';
 import cyclicalWide from '../assets/cyclical-wide.webp';
@@ -70,32 +71,66 @@ function ProjectBody({ role, points, tools }) {
   );
 }
 
+function CyclicalCard() {
+  return (
+    <article className="glass-card grid overflow-hidden rounded-[36px] p-2.5 lg:grid-cols-2">
+      {/* The wide picture where the card is one broad column, the tall one on phones and side by side */}
+      <picture>
+        <source media="(min-width: 640px) and (max-width: 1023px)" srcSet={cyclicalWide} />
+        <img
+          className="w-full rounded-[27px] object-cover lg:h-full"
+          src={cyclicalTall}
+          alt="Cyclical showing a 30.4 km loop route on a map, with a readiness score of 78"
+        />
+      </picture>
+      <div className="p-5 sm:p-8">
+        <div className="flex items-center gap-3">
+          <img className="size-11" src={cyclicalLogo} alt="" />
+          <h2 className="title-section">{cyclical.title}</h2>
+        </div>
+        <ProjectBody {...cyclical} />
+        <a href={cyclical.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-7">
+          Open Cyclical <HiArrowUpRight aria-hidden="true" />
+        </a>
+      </div>
+    </article>
+  );
+}
+
+/* The homepage section: Cyclical in full, the others as short tiles that lead to the projects page. */
+export function FeaturedProjects() {
+  return (
+    <section id="projects" className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <div className="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h2 className="title-section">Projects</h2>
+        <Link to="/keithfykai/projects" className="font-semibold text-accent hover:underline">
+          See all projects <span aria-hidden="true">→</span>
+        </Link>
+      </div>
+      <CyclicalCard />
+      <div className="mt-4 grid gap-4 md:grid-cols-3">
+        {projects.map(({ title, icon }) => {
+          const Icon = icon;
+          return (
+            <Link key={title} to="/keithfykai/projects" className="glass-card lift flex items-center gap-4 p-5">
+              <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-(--glass-field) text-xl text-accent">
+                <Icon aria-hidden="true" />
+              </span>
+              <h3 className="font-semibold leading-snug">{title}</h3>
+            </Link>
+          );
+        })}
+      </div>
+    </section>
+  );
+}
+
 export function Projects() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 md:py-20">
       <h1 className="title-page mb-10 text-center">Projects</h1>
 
-      <article className="glass-card grid overflow-hidden rounded-[36px] p-2.5 lg:grid-cols-2">
-        {/* The wide picture where the card is one broad column, the tall one on phones and side by side */}
-        <picture>
-          <source media="(min-width: 640px) and (max-width: 1023px)" srcSet={cyclicalWide} />
-          <img
-            className="w-full rounded-[27px] object-cover lg:h-full"
-            src={cyclicalTall}
-            alt="Cyclical showing a 30.4 km loop route on a map, with a readiness score of 78"
-          />
-        </picture>
-        <div className="p-5 sm:p-8">
-          <div className="flex items-center gap-3">
-            <img className="size-11" src={cyclicalLogo} alt="" />
-            <h2 className="title-section">{cyclical.title}</h2>
-          </div>
-          <ProjectBody {...cyclical} />
-          <a href={cyclical.url} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-7">
-            Open Cyclical <HiArrowUpRight aria-hidden="true" />
-          </a>
-        </div>
-      </article>
+      <CyclicalCard />
 
       <div className="mt-5 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {projects.map(({ title, icon, url, github, ...body }) => {
