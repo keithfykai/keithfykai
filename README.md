@@ -55,6 +55,13 @@ I enjoy building practical, user-focused software across web, mobile, and AI-dri
 
 ## Projects
 
+### Cyclical — Endurance Training App with an AI Coach
+**Status:** In Development  
+A web app for runners, cyclists, swimmers and triathletes that brings workouts, sleep and recovery into one dashboard, plans a race season with an AI coach, and builds routes around distance, climb and weather.
+
+**Tech:** React, TypeScript, Cloudflare Workers, Firebase, OpenAI, Mapbox, Garmin API  
+**Live Demo:** [cyclical-ten.vercel.app](https://cyclical-ten.vercel.app)
+
 ### Final Year Project — Educational Tutor Bot and AI Quiz Generator
 **Status:** In Development  
 An AI-powered educational platform designed to help students study more effectively through personalized tutoring and quiz generation.
