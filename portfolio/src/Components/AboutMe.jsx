@@ -1,7 +1,7 @@
 import { Timeline } from './Timeline';
 
 const hobbies = [
-    { icon: '🎱', title: 'Snooker', text: 'Former Snooker Captain at NTU Pioneer Hall (Aug 2023 - May 2024). Mentored 8 members and led the team to Top 8 in the NTU Inter-Hall Games.' },
+    { icon: '🏃', title: 'Triathlons & Marathons', text: 'Enjoy running, swimming and cycling, and taking on triathlons and marathons. I also built Cyclical, a training app for endurance sports.' },
     { icon: '🇯🇵', title: 'Japanese Language', text: 'JLPT N3 certified. Enjoy learning Japanese language and culture in my free time.' },
     { icon: '✈️', title: 'Travel', text: 'Love exploring new places and cultures around the world, from the Arctic Circle in Svalbard to the streets of Stockholm.' },
     { icon: '💻', title: 'Tech Projects', text: 'Constantly building side projects to explore new technologies and solve real-world problems.' },
